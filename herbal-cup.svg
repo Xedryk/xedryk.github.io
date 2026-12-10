@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Steaming Herbal Cup">
+  <defs>
+    <linearGradient id="hc-bg" x1="16" y1="8" x2="112" y2="122" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A6C4A2"/>
+      <stop offset="55%" stop-color="#6F946E"/>
+      <stop offset="100%" stop-color="#4A6B4B"/>
+    </linearGradient>
+    <radialGradient id="hc-glow" cx="30%" cy="18%" r="65%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.26"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="hc-cup" x1="34" y1="54" x2="86" y2="94" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFDF8"/>
+      <stop offset="65%" stop-color="#F6EFE2"/>
+      <stop offset="100%" stop-color="#E5DAC6"/>
+    </linearGradient>
+    <linearGradient id="hc-saucer" x1="26" y1="91" x2="96" y2="102" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBF6EC"/>
+      <stop offset="100%" stop-color="#DDD0BA"/>
+    </linearGradient>
+    <linearGradient id="hc-tea" x1="36" y1="52" x2="82" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D99B3E"/>
+      <stop offset="100%" stop-color="#A86924"/>
+    </linearGradient>
+    <linearGradient id="hc-leaf" x1="22" y1="40" x2="49" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9BE17A"/>
+      <stop offset="100%" stop-color="#3C9951"/>
+    </linearGradient>
+    <linearGradient id="hc-steam" x1="58" y1="18" x2="58" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFDF8" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#FFFDF8" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="hc-steam-raw" x1="58" y1="18" x2="58" y2="44" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#769975" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#4A6B4B" stop-opacity="0.9"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="128" height="128" rx="28" fill="url(#hc-bg)"/>
+  <rect x="0" y="0" width="128" height="128" rx="28" fill="url(#hc-glow)"/>
+  <rect x="0.75" y="0.75" width="126.5" height="126.5" rx="27.25" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.5"/>
+  <!-- Rising Steam Curves -->
+  <path d="M51 43 C48 36 54 31 51 24" fill="none" stroke="url(#hc-steam)" stroke-width="3.6" stroke-linecap="round"/>
+  <path d="M67 40 C64 32 71 27 67 19" fill="none" stroke="url(#hc-steam)" stroke-width="3.6" stroke-linecap="round"/>
+  <!-- Soft Ground Shadow -->
+  <ellipse cx="61" cy="99.5" rx="34" ry="3.8" fill="#233925" opacity="0.22"/>
+  <!-- Saucer -->
+  <path d="M25 91.5 C25 97.5 41 101.5 61 101.5 C81 101.5 97 97.5 97 91.5 C88 94.5 75 96 61 96 C47 96 34 94.5 25 91.5 Z" fill="url(#hc-saucer)" stroke="#E7DEC9" stroke-width="1"/>
+  <path d="M28 91.8 Q61 97.6 94 91.8" fill="none" stroke="#FFFDF9" stroke-width="1.6" stroke-linecap="round" opacity="0.9"/>
+  <!-- Teacup Handle -->
+  <path d="M85 60 H92.5 C98.5 60 102.5 64.5 102.5 70.5 C102.5 76.5 98.5 81 92.5 81 H82.5" fill="none" stroke="#E7DEC9" stroke-width="8.5" stroke-linecap="round"/>
+  <path d="M85 60 H92.5 C98.5 60 102.5 64.5 102.5 70.5 C102.5 76.5 98.5 81 92.5 81 H82.5" fill="none" stroke="#FAF4E9" stroke-width="6.2" stroke-linecap="round"/>
+  <!-- Minimalist Ceramic Cup Body -->
+  <path d="M32 54 H86 V67.5 C86 83 74.5 92.5 59 92.5 C43.5 92.5 32 83 32 67.5 Z" fill="url(#hc-cup)" stroke="#E7DEC9" stroke-width="1.2"/>
+  <path d="M40 62 V68 C40 77 46 84 54 86.5" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" opacity="0.55"/>
+  <!-- Cup Rim & Warm Herbal Tea Surface -->
+  <ellipse cx="59" cy="54" rx="27" ry="5.6" fill="#FFFDF9" stroke="#E7DEC9" stroke-width="1.1"/>
+  <ellipse cx="59" cy="54.6" rx="22.2" ry="3.6" fill="url(#hc-tea)"/>
+  <path d="M44 54.4 Q55 52.5 66 53.5" fill="none" stroke="#FCE39D" stroke-width="1.2" stroke-linecap="round" opacity="0.65"/>
+  <!-- Bright Green Tea Leaf Resting Near Rim -->
+  <path d="M23 51.5 Q19.5 52.8 18 55.5" fill="none" stroke="#3B914E" stroke-width="2.1" stroke-linecap="round"/>
+  <path d="M23 51.5 C27 38.5 42 37.5 49.5 48.2 C41 55.2 29.5 56.2 23 51.5 Z" fill="url(#hc-leaf)" stroke="#2F7D42" stroke-width="0.9"/>
+  <path d="M26 50.8 Q36.8 47.2 46.8 48" fill="none" stroke="#E0F9D2" stroke-width="1.5" stroke-linecap="round"/>
+</svg>

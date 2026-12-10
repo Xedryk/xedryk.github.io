@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="Chamomile Blossom">
+  <defs>
+    <linearGradient id="cb-bg" x1="16" y1="8" x2="112" y2="122" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8D57E"/>
+      <stop offset="55%" stop-color="#E5A93B"/>
+      <stop offset="100%" stop-color="#C87E1C"/>
+    </linearGradient>
+    <radialGradient id="cb-glow" cx="30%" cy="18%" r="65%">
+      <stop offset="0%" stop-color="#FFFDF5" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cb-leaf-l" x1="20" y1="76" x2="56" y2="94" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#87C983"/>
+      <stop offset="100%" stop-color="#438049"/>
+    </linearGradient>
+    <linearGradient id="cb-leaf-r" x1="108" y1="76" x2="72" y2="94" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#92D18C"/>
+      <stop offset="100%" stop-color="#4A8A50"/>
+    </linearGradient>
+    <linearGradient id="cb-petal" x1="64" y1="18" x2="64" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F2EBE0"/>
+    </linearGradient>
+    <radialGradient id="cb-center" cx="38%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#FFE675"/>
+      <stop offset="55%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#C96A0B"/>
+    </radialGradient>
+  </defs>
+  <rect x="0" y="0" width="128" height="128" rx="28" fill="url(#cb-bg)"/>
+  <rect x="0" y="0" width="128" height="128" rx="28" fill="url(#cb-glow)"/>
+  <rect x="0.75" y="0.75" width="126.5" height="126.5" rx="27.25" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.5"/>
+  <!-- Flanking Soft Green Leaves -->
+  <path d="M21 90 C29.5 74.5 47.5 74 56 86 C45.5 96.5 29.5 96.5 21 90 Z" fill="url(#cb-leaf-l)" stroke="#386E3E" stroke-width="0.9"/>
+  <path d="M25.5 89.2 Q39.5 84.5 52.5 85.8" fill="none" stroke="#D5F1D2" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M107 90 C98.5 74.5 80.5 74 72 86 C82.5 96.5 98.5 96.5 107 90 Z" fill="url(#cb-leaf-r)" stroke="#3D7543" stroke-width="0.9"/>
+  <path d="M102.5 89.2 Q88.5 84.5 75.5 85.8" fill="none" stroke="#DDF5DA" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- Soft Blossom Shadow -->
+  <circle cx="64" cy="61.5" r="24" fill="#8C520C" opacity="0.16"/>
+  <!-- 10 Crisp White Chamomile Petals -->
+  <ellipse cx="64" cy="34.5" rx="7.2" ry="16.8" transform="rotate(0 64 59)" fill="url(#cb-petal)" stroke="#E7DAC6" stroke-width="0.9"/>
+  <ellipse cx="64" cy="34.5" rx="7.2" ry="16.8" transform="rotate(36 64 59)" fill="url(#cb-petal)" stroke="#E7DAC6" stroke-width="0.9"/>
+  <ellipse cx="64" cy="34.5" rx="7.2" ry="16.8" transform="rotate(72 64 59)" fill="url(#cb-petal)" stroke="#E7DAC6" stroke-width="0.9"/>
+  <ellipse cx="64" cy="34.5" rx="7.2" ry="16.8" transform="rotate(108 64 59)" fill="url(#cb-petal)" stroke="#E7DAC6" stroke-width="0.9"/>
+  <ellipse cx="64" cy="34.5" rx="7.2" ry="16.8" transform="rotate(144 64 59)" fill="url(#cb-petal)" stroke="#E7DAC6" stroke-width="0.9"/>
+  <ellipse cx="64" cy="34.5" rx="7.2" ry="16.8" transform="rotate(180 64 59)" fill="url(#cb-petal)" stroke="#E7DAC6" stroke-width="0.9"/>
+  <ellipse cx="64" cy="34.5" rx="7.2" ry="16.8" transform="rotate(216 64 59)" fill="url(#cb-petal)" stroke="#E7DAC6" stroke-width="0.9"/>
+  <ellipse cx="64" cy="34.5" rx="7.2" ry="16.8" transform="rotate(252 64 59)" fill="url(#cb-petal)" stroke="#E7DAC6" stroke-width="0.9"/>
+  <ellipse cx="64" cy="34.5" rx="7.2" ry="16.8" transform="rotate(288 64 59)" fill="url(#cb-petal)" stroke="#E7DAC6" stroke-width="0.9"/>
+  <ellipse cx="64" cy="34.5" rx="7.2" ry="16.8" transform="rotate(324 64 59)" fill="url(#cb-petal)" stroke="#E7DAC6" stroke-width="0.9"/>
+  <!-- Sunny Amber Flower Center -->
+  <circle cx="64" cy="59" r="15.8" fill="url(#cb-center)" stroke="#C66B0C" stroke-width="1.2"/>
+  <circle cx="58.5" cy="54" r="2.2" fill="#FFF7C2" opacity="0.85"/>
+  <circle cx="65" cy="51.5" r="1.4" fill="#FFF7C2" opacity="0.75"/>
+  <circle cx="69.5" cy="57.5" r="1.5" fill="#B45309" opacity="0.35"/>
+  <circle cx="63.5" cy="65.5" r="1.6" fill="#B45309" opacity="0.35"/>
+  <circle cx="57" cy="62" r="1.4" fill="#B45309" opacity="0.3"/>
+</svg>
