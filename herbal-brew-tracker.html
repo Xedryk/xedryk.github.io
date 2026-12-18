@@ -5697,29 +5697,35 @@
         }
 
         async function roomPollLoop(token) {
+            let needSync = true;
             while (roomSession && token === roomPollToken) {
                 const sess = roomSession;
-                // Fast sync first: verifies the session, marks us online right away,
-                // and catches up any events missed while reconnecting.
-                try {
-                    const sres = await roomRequest('sync', {
-                        code: sess.code, pin: sess.pin, deviceId: sess.deviceId, deviceName: sess.deviceName,
-                        since: sess.lastSeq
-                    }, { timeoutMs: 15000 });
-                    if (token !== roomPollToken || roomSession !== sess) return;
-                    roomConnected = true;
-                    roomPollFailures = 0;
-                    roomApplyIncomingResponse(sres, sess);
-                    if (roomQueue && roomQueue.code === sess.code && roomQueue.batches.length && !roomFlushPromise) roomFlushQueue();
-                } catch (err) {
-                    if (token !== roomPollToken || roomSession !== sess) return;
-                    const fatal = roomFatalFromError(err);
-                    if (fatal) { roomHandleFatal(fatal); return; }
-                    roomConnected = false;
-                    roomPollFailures = Math.min(roomPollFailures + 1, 6);
-                    updateRoomUI();
-                    await roomSleep(Math.min(8000, 1200 * roomPollFailures));
-                    continue;
+                // Sync only on connect/reconnect: verifies the session, marks this
+                // device online and catches up events missed offline. Idle rounds
+                // go straight to the long-poll so empty pings never refresh the
+                // room TTL, write disk or log anything.
+                if (needSync) {
+                    try {
+                        const sres = await roomRequest('sync', {
+                            code: sess.code, pin: sess.pin, deviceId: sess.deviceId, deviceName: sess.deviceName,
+                            since: sess.lastSeq
+                        }, { timeoutMs: 15000 });
+                        if (token !== roomPollToken || roomSession !== sess) return;
+                        roomConnected = true;
+                        roomPollFailures = 0;
+                        needSync = false;
+                        roomApplyIncomingResponse(sres, sess);
+                        if (roomQueue && roomQueue.code === sess.code && roomQueue.batches.length && !roomFlushPromise) roomFlushQueue();
+                    } catch (err) {
+                        if (token !== roomPollToken || roomSession !== sess) return;
+                        const fatal = roomFatalFromError(err);
+                        if (fatal) { roomHandleFatal(fatal); return; }
+                        roomConnected = false;
+                        roomPollFailures = Math.min(roomPollFailures + 1, 6);
+                        updateRoomUI();
+                        await roomSleep(Math.min(8000, 1200 * roomPollFailures));
+                        continue;
+                    }
                 }
 
                 const controller = new AbortController();
@@ -5743,6 +5749,7 @@
                     if (fatal) { roomHandleFatal(fatal); return; }
                     roomConnected = false;
                     roomPollFailures = Math.min(roomPollFailures + 1, 6);
+                    needSync = true;
                     updateRoomUI();
                     await roomSleep(Math.min(8000, 1200 * roomPollFailures));
                 } finally {
