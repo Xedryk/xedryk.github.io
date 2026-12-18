@@ -828,7 +828,6 @@
                                 <button type="button" data-room-action="create" onclick="createRoom()" data-i18n="roomCreate" class="px-3 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-900 text-white text-xs font-bold shadow transition">⚡ Tạo phòng trực tiếp</button>
                                 <button type="button" data-room-action="join" onclick="joinRoom()" data-i18n="roomJoin" class="px-3 py-2 rounded-xl bg-white hover:bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs font-bold transition">🔌 Vào phòng</button>
                                 <button type="button" data-room-action="leave" onclick="leaveRoom()" data-i18n="roomLeave" class="px-3 py-2 rounded-xl bg-white hover:bg-gray-50 border border-gray-300 text-gray-700 text-xs font-bold transition">🚪 Rời phòng</button>
-                                <button type="button" data-room-action="delete" onclick="deleteRoom()" data-i18n="roomDelete" class="px-3 py-2 rounded-xl bg-white hover:bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold transition">🗑️ Xóa phòng</button>
                             </div>
                             <div class="mt-3 p-3 rounded-xl bg-emerald-50/50 border border-emerald-200/70 text-[11px] leading-relaxed">
                                 <span data-i18n="roomStatusLabel" class="font-bold text-gray-500">Trạng thái phòng</span>:
@@ -1089,14 +1088,13 @@
                 shareBusy: 'Connecting…',
                 roomBadge: '⚡ Live Sync Room',
                 roomTitle: 'Shared room — edit and see it instantly',
-                roomDesc: 'Any device with the same room code + PIN syncs stock, schedule and logs in realtime. Offline edits queue up and merge on the timeline when back online. The room auto-renews and is removed only after 90 days without activity.',
+                roomDesc: 'Any device with the same room code + PIN syncs stock, schedule and logs in realtime. Offline edits queue up and merge on the timeline when back online. Leaving only stops sync on that device; the room closes automatically after 90 days without activity.',
                 roomCodeLabel: 'Room code',
                 roomPinLabel: 'Room PIN',
                 roomPinHint: '4-digit PIN — room QR includes code + PIN',
                 roomCreate: '⚡ Create live room',
                 roomJoin: '🔌 Join room',
                 roomLeave: '🚪 Leave room',
-                roomDelete: '🗑️ Delete room',
                 roomStatusLabel: 'Room status',
                 roomQRHint: 'Scan this QR on another device to join instantly (code + PIN inside).',
                 roomTimelineTitle: 'Merged timeline',
@@ -1107,8 +1105,7 @@
                 roomOfflinePending: 'Offline — {n} queued',
                 roomCreated: 'Live room created',
                 roomJoined: 'Joined room',
-                roomLeft: 'Left room (local data kept)',
-                roomDeleted: 'Room deleted',
+                roomLeft: 'Left room (local data kept; room closes after 90 days without activity)',
                 roomNeedCode: 'Enter a room code first',
                 roomNeedPin: 'Enter the 4-digit room PIN',
                 roomInvalidCode: 'Invalid room code',
@@ -1116,7 +1113,6 @@
                 roomNotFound: 'Room not found or expired',
                 roomNoApi: 'Live room API is not available on this host',
                 roomConfirmOverwrite: 'This device already has data. Join the room and replace it with the room data?',
-                roomConfirmDelete: 'Delete this room for every device?',
                 roomConfirmLeave: 'Leave this room on this device? Queued offline edits will be discarded.',
                 roomYou: 'you',
                 roomPending: '{n} edit(s) queued',
@@ -1316,14 +1312,13 @@
                 shareBusy: 'Đang kết nối…',
                 roomBadge: '⚡ Phòng đồng bộ trực tiếp',
                 roomTitle: 'Phòng chung — sửa là thấy ngay',
-                roomDesc: 'Mọi máy nhập cùng mã phòng + PIN sẽ tự động đồng bộ tồn kho, lịch pha, nhật ký theo thời gian thực. Sửa offline vẫn được xếp hàng và hợp nhất theo dòng thời gian khi có mạng. Phòng tự gia hạn và chỉ bị xóa sau 90 ngày không có hoạt động.',
+                roomDesc: 'Mọi máy nhập cùng mã phòng + PIN sẽ tự động đồng bộ tồn kho, lịch pha, nhật ký theo thời gian thực. Sửa offline vẫn được xếp hàng và hợp nhất theo dòng thời gian khi có mạng. Rời phòng chỉ dừng đồng bộ trên máy đó; phòng tự đóng sau 90 ngày không có hoạt động.',
                 roomCodeLabel: 'Mã phòng',
                 roomPinLabel: 'PIN phòng',
                 roomPinHint: 'PIN 4 số — QR phòng có sẵn mã + PIN',
                 roomCreate: '⚡ Tạo phòng trực tiếp',
                 roomJoin: '🔌 Vào phòng',
                 roomLeave: '🚪 Rời phòng',
-                roomDelete: '🗑️ Xóa phòng',
                 roomStatusLabel: 'Trạng thái phòng',
                 roomQRHint: 'Quét QR này trên máy khác để vào ngay phòng (mã + PIN nằm trong QR).',
                 roomTimelineTitle: 'Dòng thời gian hợp nhất',
@@ -1334,8 +1329,7 @@
                 roomOfflinePending: 'Ngoại tuyến — {n} thay đổi chờ gửi',
                 roomCreated: 'Đã tạo phòng trực tiếp',
                 roomJoined: 'Đã vào phòng',
-                roomLeft: 'Đã rời phòng (dữ liệu máy này vẫn giữ)',
-                roomDeleted: 'Đã xóa phòng',
+                roomLeft: 'Đã rời phòng (dữ liệu máy này vẫn giữ; phòng tự đóng sau 90 ngày không hoạt động)',
                 roomNeedCode: 'Nhập mã phòng trước',
                 roomNeedPin: 'Nhập PIN phòng gồm 4 số',
                 roomInvalidCode: 'Mã phòng không hợp lệ',
@@ -1343,7 +1337,6 @@
                 roomNotFound: 'Không tìm thấy phòng hoặc phòng đã hết hạn',
                 roomNoApi: 'Máy chủ này chưa có API phòng trực tiếp',
                 roomConfirmOverwrite: 'Máy này đã có dữ liệu. Vào phòng và thay bằng dữ liệu của phòng?',
-                roomConfirmDelete: 'Xóa phòng này trên mọi thiết bị?',
                 roomConfirmLeave: 'Rời phòng này trên máy đang dùng? Các thay đổi offline đang chờ sẽ bị hủy.',
                 roomYou: 'bạn',
                 roomPending: 'Đang chờ gửi {n} thay đổi',
@@ -5901,7 +5894,7 @@
             if (panel) {
                 panel.querySelectorAll('button').forEach(btn => {
                     const act = btn.getAttribute('data-room-action');
-                    btn.disabled = roomBusy || (((act === 'leave' || act === 'delete') && !roomSession));
+                    btn.disabled = roomBusy || (act === 'leave' && !roomSession);
                 });
             }
         }
@@ -6013,53 +6006,12 @@
             roomSaveQueue();
             roomSaveSession();
             renderRoomQR('', '');
-            updateRoomUI();
-            try { await roomRequest('leave', { code: sess.code, pin: sess.pin, deviceId: sess.deviceId }, { timeoutMs: 5000 }); } catch (e) {}
             setRoomStatus(t('roomLeft'));
+            updateRoomUI();
             showToast(t('roomLeft'));
+            try { await roomRequest('leave', { code: sess.code, pin: sess.pin, deviceId: sess.deviceId }, { timeoutMs: 5000 }); } catch (e) {}
             updateRoomUI();
             return true;
-        }
-
-        async function deleteRoom() {
-            if (roomBusy) return null;
-            const inputs = getRoomInputs();
-            const code = inputs.code || (roomSession ? roomSession.code : '');
-            const pin = inputs.pin || (roomSession ? roomSession.pin : '');
-            if (!code) { showToast(t('roomNeedCode')); return null; }
-            if (!/^\d{4}$/.test(pin)) { showToast(t('roomNeedPin')); return null; }
-            if (!window.confirm(t('roomConfirmDelete'))) return null;
-            setRoomBusy(true);
-            try {
-                await roomRequest('delete', { code, pin }, { timeoutMs: 15000 });
-                if (roomSession && roomSession.code === code) {
-                    roomStopPolling();
-                    roomSession = null;
-                    roomShadow = null;
-                    roomConnected = false;
-                    roomDevices = [];
-                    roomTimeline = [];
-                    roomExpiresAt = 0;
-                    roomMetaServerTs = 0;
-                    roomMetaSeq = -1;
-                    roomQueue = { code: '', batches: [] };
-                    roomSaveQueue();
-                    roomSaveSession();
-                    renderRoomQR('', '');
-                }
-                setRoomStatus(t('roomDeleted'));
-                showToast(t('roomDeleted'));
-                updateRoomUI();
-                return true;
-            } catch (err) {
-                const message = roomErrorMessage(err);
-                setRoomStatus(message);
-                showToast(`❌ ${message}`);
-                return null;
-            } finally {
-                setRoomBusy(false);
-                updateRoomUI();
-            }
         }
 
         function clearRoomHash() {

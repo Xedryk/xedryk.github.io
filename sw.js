@@ -1,5 +1,5 @@
 /* BotanicaLab service worker: offline app shell, never intercepts /api/share or /api/room. */
-const CACHE_VERSION = 'botanicalab-pwa-v6';
+const CACHE_VERSION = 'botanicalab-pwa-v7';
 const APP_SHELL = [
   './',
   './index.html',
