@@ -800,6 +800,60 @@
                     </div>
                 </div>
 
+                <!-- LIVE ROOM: realtime multi-device sync (90-day rolling room) -->
+                <div id="room-panel" class="mt-5 pt-5 border-t border-dashed border-botanical-200">
+                    <div class="flex flex-wrap items-start justify-between gap-2 mb-3">
+                        <div>
+                            <span data-i18n="roomBadge" class="text-xs font-bold uppercase tracking-wider text-emerald-700">⚡ Phòng đồng bộ trực tiếp</span>
+                            <h4 data-i18n="roomTitle" class="font-serif text-lg font-bold text-gray-900 mt-0.5">Phòng chung — sửa là thấy ngay</h4>
+                            <p data-i18n="roomDesc" class="text-[11px] text-gray-500 mt-1 max-w-3xl leading-relaxed">Mọi máy nhập cùng mã phòng + PIN sẽ tự động đồng bộ tồn kho, lịch pha, nhật ký theo thời gian thực. Sửa offline vẫn được xếp hàng và hợp nhất theo dòng thời gian khi có mạng. Phòng tự gia hạn và chỉ bị xóa sau 90 ngày không có hoạt động.</p>
+                        </div>
+                        <span id="room-conn-pill" class="px-2.5 py-1 rounded-full bg-gray-100 text-gray-600 text-[10px] font-bold border border-gray-200">—</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+                        <div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <label class="block">
+                                    <span data-i18n="roomCodeLabel" class="text-[10px] font-bold uppercase tracking-wider text-gray-500">Mã phòng</span>
+                                    <input id="room-code-input" maxlength="8" autocomplete="off" spellcheck="false" placeholder="AB3D7K2M" class="mt-1 w-full px-3 py-2 rounded-xl border border-emerald-300 bg-white font-mono font-bold tracking-widest uppercase text-sm text-gray-900 outline-none focus:ring-2 focus:ring-emerald-500">
+                                </label>
+                                <label class="block">
+                                    <span data-i18n="roomPinLabel" class="text-[10px] font-bold uppercase tracking-wider text-gray-500">PIN phòng</span>
+                                    <input id="room-pin-input" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="1234" class="mt-1 w-full px-3 py-2 rounded-xl border border-emerald-300 bg-white font-mono font-bold tracking-widest text-sm text-gray-900 outline-none focus:ring-2 focus:ring-emerald-500">
+                                    <span data-i18n="roomPinHint" class="text-[10px] text-gray-400">PIN 4 số — QR phòng có sẵn mã + PIN</span>
+                                </label>
+                            </div>
+                            <div class="flex flex-wrap gap-1.5 mt-3">
+                                <button type="button" data-room-action="create" onclick="createRoom()" data-i18n="roomCreate" class="px-3 py-2 rounded-xl bg-emerald-700 hover:bg-emerald-900 text-white text-xs font-bold shadow transition">⚡ Tạo phòng trực tiếp</button>
+                                <button type="button" data-room-action="join" onclick="joinRoom()" data-i18n="roomJoin" class="px-3 py-2 rounded-xl bg-white hover:bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs font-bold transition">🔌 Vào phòng</button>
+                                <button type="button" data-room-action="leave" onclick="leaveRoom()" data-i18n="roomLeave" class="px-3 py-2 rounded-xl bg-white hover:bg-gray-50 border border-gray-300 text-gray-700 text-xs font-bold transition">🚪 Rời phòng</button>
+                                <button type="button" data-room-action="delete" onclick="deleteRoom()" data-i18n="roomDelete" class="px-3 py-2 rounded-xl bg-white hover:bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold transition">🗑️ Xóa phòng</button>
+                            </div>
+                            <div class="mt-3 p-3 rounded-xl bg-emerald-50/50 border border-emerald-200/70 text-[11px] leading-relaxed">
+                                <span data-i18n="roomStatusLabel" class="font-bold text-gray-500">Trạng thái phòng</span>:
+                                <span id="room-status" class="text-gray-800">—</span>
+                                <span id="room-expiry" class="block text-gray-400 mt-0.5"></span>
+                                <span id="room-devices" class="flex flex-wrap gap-1.5 mt-2"></span>
+                            </div>
+                        </div>
+                        <div>
+                            <div id="room-qr-wrap" class="hidden rounded-2xl border border-dashed border-emerald-300 bg-emerald-50/40 p-3 mb-3 flex flex-col items-center justify-center gap-2">
+                                <div id="room-qr" class="bg-white p-2 rounded-xl shadow-2xs"></div>
+                                <p data-i18n="roomQRHint" class="text-[10px] text-gray-500 text-center leading-relaxed">Quét QR này trên máy khác để vào ngay phòng (mã + PIN nằm trong QR).</p>
+                                <code id="room-qr-caption" class="text-[10px] font-mono text-emerald-800 break-all text-center"></code>
+                            </div>
+                            <div class="rounded-2xl border border-gray-200 bg-cream/60 p-3">
+                                <div class="flex items-center justify-between gap-2 mb-2">
+                                    <span data-i18n="roomTimelineTitle" class="text-[10px] font-bold uppercase tracking-wider text-gray-500">Dòng thời gian hợp nhất</span>
+                                    <span id="room-pending" class="text-[10px] text-amber-700 font-semibold"></span>
+                                </div>
+                                <ul id="room-timeline" class="space-y-1.5 max-h-56 overflow-y-auto text-[11px] leading-snug"></ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <div id="share-scanner" class="hidden fixed inset-0 z-50 bg-black/80 p-4 flex items-center justify-center">
                     <div class="w-full max-w-lg rounded-2xl bg-white p-4 shadow-2xl">
                         <div class="flex items-center justify-between gap-2 mb-3">
@@ -1033,6 +1087,44 @@
                 shareQrDetected: 'QR detected — loading…',
                 shareCameraError: 'Camera unavailable — enter the code manually',
                 shareBusy: 'Connecting…',
+                roomBadge: '⚡ Live Sync Room',
+                roomTitle: 'Shared room — edit and see it instantly',
+                roomDesc: 'Any device with the same room code + PIN syncs stock, schedule and logs in realtime. Offline edits queue up and merge on the timeline when back online. The room auto-renews and is removed only after 90 days without activity.',
+                roomCodeLabel: 'Room code',
+                roomPinLabel: 'Room PIN',
+                roomPinHint: '4-digit PIN — room QR includes code + PIN',
+                roomCreate: '⚡ Create live room',
+                roomJoin: '🔌 Join room',
+                roomLeave: '🚪 Leave room',
+                roomDelete: '🗑️ Delete room',
+                roomStatusLabel: 'Room status',
+                roomQRHint: 'Scan this QR on another device to join instantly (code + PIN inside).',
+                roomTimelineTitle: 'Merged timeline',
+                roomBusy: 'Connecting…',
+                roomOnline: 'Live',
+                roomConnecting: 'Connecting…',
+                roomOffline: 'Offline — reconnecting…',
+                roomOfflinePending: 'Offline — {n} queued',
+                roomCreated: 'Live room created',
+                roomJoined: 'Joined room',
+                roomLeft: 'Left room (local data kept)',
+                roomDeleted: 'Room deleted',
+                roomNeedCode: 'Enter a room code first',
+                roomNeedPin: 'Enter the 4-digit room PIN',
+                roomInvalidCode: 'Invalid room code',
+                roomWrongPin: 'Wrong PIN or locked room',
+                roomNotFound: 'Room not found or expired',
+                roomNoApi: 'Live room API is not available on this host',
+                roomConfirmOverwrite: 'This device already has data. Join the room and replace it with the room data?',
+                roomConfirmDelete: 'Delete this room for every device?',
+                roomConfirmLeave: 'Leave this room on this device? Queued offline edits will be discarded.',
+                roomYou: 'you',
+                roomPending: '{n} edit(s) queued',
+                roomNoTimeline: 'No room activity yet.',
+                roomTimelineOffline: 'offline edit',
+                roomTimelineConflict: 'superseded',
+                roomStopped: 'Room sync stopped',
+                roomExpiry: 'Expires',
                 todayShort: 'Today',
                 tomorrowShort: 'Tomorrow',
                 outOfStockLabel: 'Out of stock',
@@ -1222,6 +1314,44 @@
                 shareQrDetected: 'Đã đọc QR — đang tải…',
                 shareCameraError: 'Không mở được camera — nhập mã thủ công',
                 shareBusy: 'Đang kết nối…',
+                roomBadge: '⚡ Phòng đồng bộ trực tiếp',
+                roomTitle: 'Phòng chung — sửa là thấy ngay',
+                roomDesc: 'Mọi máy nhập cùng mã phòng + PIN sẽ tự động đồng bộ tồn kho, lịch pha, nhật ký theo thời gian thực. Sửa offline vẫn được xếp hàng và hợp nhất theo dòng thời gian khi có mạng. Phòng tự gia hạn và chỉ bị xóa sau 90 ngày không có hoạt động.',
+                roomCodeLabel: 'Mã phòng',
+                roomPinLabel: 'PIN phòng',
+                roomPinHint: 'PIN 4 số — QR phòng có sẵn mã + PIN',
+                roomCreate: '⚡ Tạo phòng trực tiếp',
+                roomJoin: '🔌 Vào phòng',
+                roomLeave: '🚪 Rời phòng',
+                roomDelete: '🗑️ Xóa phòng',
+                roomStatusLabel: 'Trạng thái phòng',
+                roomQRHint: 'Quét QR này trên máy khác để vào ngay phòng (mã + PIN nằm trong QR).',
+                roomTimelineTitle: 'Dòng thời gian hợp nhất',
+                roomBusy: 'Đang kết nối…',
+                roomOnline: 'Trực tuyến',
+                roomConnecting: 'Đang kết nối…',
+                roomOffline: 'Ngoại tuyến — đang thử lại…',
+                roomOfflinePending: 'Ngoại tuyến — {n} thay đổi chờ gửi',
+                roomCreated: 'Đã tạo phòng trực tiếp',
+                roomJoined: 'Đã vào phòng',
+                roomLeft: 'Đã rời phòng (dữ liệu máy này vẫn giữ)',
+                roomDeleted: 'Đã xóa phòng',
+                roomNeedCode: 'Nhập mã phòng trước',
+                roomNeedPin: 'Nhập PIN phòng gồm 4 số',
+                roomInvalidCode: 'Mã phòng không hợp lệ',
+                roomWrongPin: 'Sai PIN hoặc phòng đang bị khóa',
+                roomNotFound: 'Không tìm thấy phòng hoặc phòng đã hết hạn',
+                roomNoApi: 'Máy chủ này chưa có API phòng trực tiếp',
+                roomConfirmOverwrite: 'Máy này đã có dữ liệu. Vào phòng và thay bằng dữ liệu của phòng?',
+                roomConfirmDelete: 'Xóa phòng này trên mọi thiết bị?',
+                roomConfirmLeave: 'Rời phòng này trên máy đang dùng? Các thay đổi offline đang chờ sẽ bị hủy.',
+                roomYou: 'bạn',
+                roomPending: 'Đang chờ gửi {n} thay đổi',
+                roomNoTimeline: 'Phòng chưa có hoạt động nào.',
+                roomTimelineOffline: 'sửa lúc offline',
+                roomTimelineConflict: 'đã bị ghi đè',
+                roomStopped: 'Đã dừng đồng bộ phòng',
+                roomExpiry: 'Hết hạn',
                 todayShort: 'Hôm nay',
                 tomorrowShort: 'Ngày mai',
                 outOfStockLabel: 'Đã hết hàng',
@@ -2039,6 +2169,7 @@
                     }))
                 });
                 setCookie(STORAGE_KEY + '_c', compactCookie, 365);
+                if (typeof roomOnLocalStateSaved === 'function') roomOnLocalStateSaved();
             } catch (err) { console.warn('Storage warning:', err); }
         }
 
@@ -4144,6 +4275,7 @@
             renderGearSection();
             renderHistorySection();
             updateBrewProgressUI();
+            if (typeof updateRoomUI === 'function') updateRoomUI();
         }
 
         // 10. INTERACTIVE ACTIONS (ALLERGY, VISIBILITY, RESTOCK, SCHEDULE, GEAR)
@@ -5040,6 +5172,7 @@
             let parsed = null;
             try {
                 const params = new URLSearchParams(hash);
+                if (params.get('room') || params.get('roomcode')) return;
                 const code = normalizeShareCode(params.get('share') || params.get('code'));
                 if (code) parsed = { code, pin: normalizeSharePin(params.get('pin')) };
             } catch (e) {}
@@ -5052,6 +5185,933 @@
             await checkShareApi();
             await initShareFromHash();
         }
+
+        // 10c. LIVE ROOM SYNC — realtime shared room, server timeline, offline queue
+        const ROOM_SESSION_KEY = 'botanicalab_room_session_v1';
+        const ROOM_QUEUE_KEY = 'botanicalab_room_queue_v1';
+        const ROOM_DEVICE_KEY = 'botanicalab_room_device_v1';
+        const ROOM_POLL_WAIT_MS = 25000;
+        const ROOM_SHARED_KEYS = ['setupComplete', 'gear', 'ingredients', 'userProfile', 'schedule', 'customExtensions', 'history'];
+        const ROOM_ING_MUTABLE_FIELDS = ['currentGrams', 'isOutOfStock'];
+        const ROOM_USAGE_FIELDS = ['lastUsedDate', 'lastUsedAt', 'useCount', 'usedGrams', 'freshSince'];
+        const ROOM_BLOCKED_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+
+        let roomSession = null;
+        let roomQueue = { code: '', batches: [] };
+        let roomShadow = null;
+        let roomApplyingRemote = false;
+        let roomDiffTimer = 0;
+        let roomFlushPromise = null;
+        let roomPollToken = 0;
+        let roomPollAbort = null;
+        let roomConnected = false;
+        let roomClockOffset = 0;
+        let roomDevices = [];
+        let roomTimeline = [];
+        let roomExpiresAt = 0;
+        let roomMetaServerTs = 0;
+        let roomMetaSeq = -1;
+        let roomBusy = false;
+        let roomPollFailures = 0;
+
+        function getRoomApiEndpoint() {
+            if (typeof window !== 'undefined' && window.BOTANICALAB_ROOM_API) return window.BOTANICALAB_ROOM_API;
+            try {
+                const override = localStorage.getItem('botanicalab_room_api');
+                if (override) return override;
+            } catch (e) {}
+            return 'api/room';
+        }
+
+        async function roomRequest(action, extra, options) {
+            const opts = options || {};
+            const endpoint = getRoomApiEndpoint();
+            const controller = new AbortController();
+            const timer = setTimeout(() => { try { controller.abort(); } catch (e) {} }, opts.timeoutMs || 15000);
+            let onAbort = null;
+            if (opts.signal) {
+                if (opts.signal.aborted) controller.abort();
+                else {
+                    onAbort = () => { try { controller.abort(); } catch (e) {} };
+                    opts.signal.addEventListener('abort', onAbort, { once: true });
+                }
+            }
+            let res;
+            try {
+                res = await fetch(endpoint, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'omit',
+                    cache: 'no-store',
+                    body: JSON.stringify(Object.assign({ action }, extra || {})),
+                    signal: controller.signal
+                });
+            } catch (e) {
+                const err = new Error(shareText('roomNoApi', 'Live room API is not available on this host'));
+                err.network = true;
+                throw err;
+            } finally {
+                clearTimeout(timer);
+                if (opts.signal && onAbort) { try { opts.signal.removeEventListener('abort', onAbort); } catch (e) {} }
+            }
+            let json = null;
+            try { json = await res.json(); } catch (e) {}
+            if (!res.ok || !json || json.ok === false) {
+                const err = new Error((json && json.error) || `HTTP ${res.status}`);
+                err.status = res.status;
+                err.retryAfterMs = json && json.retryAfterMs;
+                throw err;
+            }
+            return json;
+        }
+
+        function roomErrorMessage(err) {
+            if (!err) return shareText('roomNoApi', 'Live room API is not available on this host');
+            if (err.status === 401) return t('roomWrongPin');
+            if (err.status === 404) return t('roomNotFound');
+            if (err.status === 400) return t('roomInvalidCode');
+            return err.message || shareText('roomNoApi', 'Live room API is not available on this host');
+        }
+
+        function roomLoadDeviceIdentity() {
+            let saved = null;
+            try { saved = JSON.parse(localStorage.getItem(ROOM_DEVICE_KEY) || 'null'); } catch (e) {}
+            if (saved && typeof saved.id === 'string' && saved.id && typeof saved.name === 'string' && saved.name) return saved;
+            let id = '';
+            try {
+                if (window.crypto && crypto.getRandomValues) {
+                    const arr = new Uint8Array(6);
+                    crypto.getRandomValues(arr);
+                    id = 'd_' + Array.from(arr).map(b => b.toString(36).padStart(2, '0')).join('').slice(0, 12);
+                }
+            } catch (e) {}
+            if (!id) id = 'd_' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36).slice(-4);
+            const ua = (typeof navigator !== 'undefined' && navigator.userAgent) || '';
+            let platform = 'Device';
+            if (/iPad|iPhone|iPod/.test(ua)) platform = 'iOS';
+            else if (/Android/.test(ua)) platform = 'Android';
+            else if (/Windows/.test(ua)) platform = 'Windows';
+            else if (/Mac OS X|Macintosh/.test(ua)) platform = 'macOS';
+            else if (/Linux/.test(ua)) platform = 'Linux';
+            const suffix = id.slice(-4).toUpperCase();
+            const identity = { id, name: `${platform} • ${suffix}` };
+            try { localStorage.setItem(ROOM_DEVICE_KEY, JSON.stringify(identity)); } catch (e) {}
+            return identity;
+        }
+
+        function roomLoadSession() {
+            try {
+                const raw = JSON.parse(localStorage.getItem(ROOM_SESSION_KEY) || 'null');
+                const code = raw && normalizeShareCode(raw.code);
+                const pin = raw && normalizeSharePin(raw.pin);
+                if (code && pin.length === 4 && raw.deviceId) {
+                    return {
+                        code, pin,
+                        deviceId: String(raw.deviceId),
+                        deviceName: String(raw.deviceName || 'Device'),
+                        lastSeq: Math.max(0, Number(raw.lastSeq) || 0)
+                    };
+                }
+            } catch (e) {}
+            return null;
+        }
+        function roomSaveSession() {
+            try {
+                if (roomSession) localStorage.setItem(ROOM_SESSION_KEY, JSON.stringify(roomSession));
+                else localStorage.removeItem(ROOM_SESSION_KEY);
+            } catch (e) {}
+        }
+        function roomLoadQueue(code) {
+            try {
+                const raw = JSON.parse(localStorage.getItem(ROOM_QUEUE_KEY) || 'null');
+                if (raw && raw.code === code && Array.isArray(raw.batches)) {
+                    return { code, batches: raw.batches.filter(b => b && b.batchId && Array.isArray(b.ops)) };
+                }
+            } catch (e) {}
+            return { code: code || '', batches: [] };
+        }
+        function roomSaveQueue() {
+            try { localStorage.setItem(ROOM_QUEUE_KEY, JSON.stringify(roomQueue || { code: '', batches: [] })); } catch (e) {}
+        }
+
+        function roomClone(v) { return v === undefined ? null : JSON.parse(JSON.stringify(v)); }
+        function roomIsPlainObject(v) { return !!v && typeof v === 'object' && !Array.isArray(v); }
+
+        function buildRoomSyncSnapshot(state) {
+            const s = state || appState;
+            return {
+                setupComplete: !!s.setupComplete,
+                gear: roomClone(s.gear || {}),
+                ingredients: roomClone(s.ingredients || []),
+                userProfile: roomClone(s.userProfile || {}),
+                schedule: roomClone(s.schedule || {}),
+                customExtensions: roomClone(s.customExtensions || {}),
+                history: roomClone(s.history || [])
+            };
+        }
+
+        function roomDiffValue(path, before, after, ops) {
+            if (before === after) return;
+            if (roomIsPlainObject(before) && roomIsPlainObject(after)) {
+                const keys = new Set(Object.keys(before).concat(Object.keys(after)));
+                keys.forEach(k => {
+                    if (ROOM_BLOCKED_KEYS.has(k)) return;
+                    roomDiffValue(`${path}.${k}`, before[k], after[k], ops);
+                });
+                return;
+            }
+            if (JSON.stringify(before) === JSON.stringify(after)) return;
+            ops.push({ kind: 'set', path, value: after === undefined ? null : roomClone(after) });
+        }
+
+        function roomDiffHistory(beforeList, afterList, ops) {
+            const before = Array.isArray(beforeList) ? beforeList : [];
+            const after = Array.isArray(afterList) ? afterList : [];
+            if (!after.length && before.length) { ops.push({ kind: 'history-clear' }); return; }
+            const bMap = new Map(before.map(e => [String(e && e.id), e]));
+            const aMap = new Map(after.map(e => [String(e && e.id), e]));
+            aMap.forEach((entry, id) => {
+                const prev = bMap.get(id);
+                if (!prev || JSON.stringify(prev) !== JSON.stringify(entry)) {
+                    ops.push({ kind: 'history-upsert', entry: roomClone(entry) });
+                }
+            });
+            bMap.forEach((prev, id) => { if (!aMap.has(id)) ops.push({ kind: 'history-remove', id }); });
+        }
+
+        function roomDiffSync(before, after) {
+            const ops = [];
+            if (!!before.setupComplete !== !!after.setupComplete) {
+                ops.push({ kind: 'set', path: 'setupComplete', value: !!after.setupComplete });
+            }
+            ['gear', 'userProfile', 'schedule', 'customExtensions'].forEach(root => {
+                roomDiffValue(root, before[root], after[root], ops);
+            });
+            const beforeMap = new Map((before.ingredients || []).map(i => [i && i.id, i]));
+            (after.ingredients || []).forEach(ing => {
+                if (!ing || !ing.id || !/^[A-Za-z0-9_-]+$/.test(ing.id)) return;
+                const prev = beforeMap.get(ing.id);
+                if (!prev) return;
+                ROOM_ING_MUTABLE_FIELDS.forEach(f => {
+                    if (prev[f] !== ing[f]) ops.push({ kind: 'set', path: `ingredients.${ing.id}.${f}`, value: ing[f] });
+                });
+                const pu = prev.usage || {};
+                const au = ing.usage || {};
+                ROOM_USAGE_FIELDS.forEach(f => {
+                    if (pu[f] !== au[f]) ops.push({ kind: 'set', path: `ingredients.${ing.id}.usage.${f}`, value: au[f] === undefined ? null : au[f] });
+                });
+            });
+            roomDiffHistory(before.history, after.history, ops);
+            return ops;
+        }
+
+        function buildRoomOpLabel(ops) {
+            const isEn = appState.lang === 'en';
+            const parts = [];
+            (ops || []).forEach(op => {
+                if (!op || typeof op !== 'object') return;
+                if (op.kind === 'set') {
+                    const seg = String(op.path || '').split('.');
+                    if (seg[0] === 'ingredients' && seg[1]) {
+                        const ing = (appState.ingredients || []).find(i => i.id === seg[1]);
+                        const name = ing ? getIngName(ing) : seg[1];
+                        if (seg[2] === 'currentGrams') parts.push(`${name}: ${op.value}g`);
+                        else if (seg[2] === 'isOutOfStock') parts.push(`${name}: ${op.value ? (isEn ? 'out of stock' : 'hết hàng') : (isEn ? 'in stock' : 'còn hàng')}`);
+                        else if (seg[2] === 'usage') parts.push(`${name}: ${isEn ? 'usage updated' : 'cập nhật sử dụng'}`);
+                    } else if (seg[0] === 'schedule') parts.push(`${isEn ? 'Schedule' : 'Lịch'}: ${seg.slice(1).join('.')}`);
+                    else if (seg[0] === 'gear') parts.push(`${isEn ? 'Gear' : 'Bình & đá'}: ${seg.slice(1).join('.')}`);
+                    else if (seg[0] === 'userProfile') parts.push(`${isEn ? 'Profile' : 'Hồ sơ'}: ${seg.slice(1).join('.')}`);
+                    else if (seg[0] === 'setupComplete') parts.push(isEn ? 'Setup completed' : 'Hoàn tất thiết lập');
+                    else parts.push(op.path);
+                } else if (op.kind === 'history-upsert') {
+                    const e = op.entry || {};
+                    if (e.eventType === 'stock') parts.push(`${isEn ? 'Stock log' : 'Nhật ký kho'}: ${String(e.summaryText || e.herbName || '').slice(0, 70)}`);
+                    else parts.push(`${isEn ? 'Brew log' : 'Mẻ pha'}: ${String(e.recipeName || e.summaryText || '').slice(0, 70)}`);
+                } else if (op.kind === 'history-clear') {
+                    parts.push(isEn ? 'Cleared history' : 'Xóa lịch sử pha');
+                } else if (op.kind === 'history-remove') {
+                    parts.push(isEn ? 'Removed log entry' : 'Xóa mục lịch sử');
+                }
+            });
+            const unique = [...new Set(parts.filter(Boolean))];
+            if (!unique.length) return isEn ? `${(ops || []).length} change(s)` : `${(ops || []).length} thay đổi`;
+            const shown = unique.slice(0, 3);
+            if (unique.length > 3) shown.push(`+${unique.length - 3}`);
+            const text = shown.join(' · ');
+            return text.length > 240 ? `${text.slice(0, 237)}…` : text;
+        }
+
+        function setRoomSyncPath(state, path, value) {
+            if (!state || typeof path !== 'string') return false;
+            const segs = path.split('.');
+            if (!segs.length || segs.some(s => !s || ROOM_BLOCKED_KEYS.has(s))) return false;
+            if (segs[0] === 'setupComplete') { state.setupComplete = !!value; return true; }
+            if (segs[0] === 'ingredients') {
+                const ing = (state.ingredients || []).find(i => i && i.id === segs[1]);
+                if (!ing || segs.length < 3) return false;
+                if (segs[2] === 'currentGrams' && segs.length === 3) {
+                    const n = Number(value);
+                    if (Number.isFinite(n)) ing.currentGrams = Math.max(0, Math.round(n * 10) / 10);
+                    return true;
+                }
+                if (segs[2] === 'isOutOfStock' && segs.length === 3) { ing.isOutOfStock = !!value; return true; }
+                if (segs[2] === 'usage' && segs.length === 4) {
+                    if (!ing.usage || typeof ing.usage !== 'object') ing.usage = { lastUsedDate: '', lastUsedAt: 0, useCount: 0, usedGrams: 0, freshSince: '' };
+                    const f = segs[3];
+                    if (f === 'lastUsedDate' || f === 'freshSince') { ing.usage[f] = String(value == null ? '' : value); return true; }
+                    if (f === 'lastUsedAt' || f === 'useCount' || f === 'usedGrams') {
+                        const n = Number(value);
+                        if (Number.isFinite(n)) ing.usage[f] = n;
+                        return true;
+                    }
+                }
+                return false;
+            }
+            if (!['gear', 'userProfile', 'schedule', 'customExtensions'].includes(segs[0]) || segs.length < 2) return false;
+            let cur = state;
+            for (let i = 0; i < segs.length - 1; i++) {
+                const k = segs[i];
+                if (cur[k] === undefined || cur[k] === null) cur[k] = {};
+                if (!roomIsPlainObject(cur[k])) return false;
+                cur = cur[k];
+            }
+            cur[segs[segs.length - 1]] = value === undefined ? null : roomClone(value);
+            return true;
+        }
+
+        function roomHistorySortTs(e) {
+            if (!e || typeof e !== 'object') return 0;
+            const n = Number(e.id);
+            return Number(e.confirmedAt) || Number(e.brewedAt) || Number(e.strainAt) || (Number.isFinite(n) ? n : 0) || 0;
+        }
+
+        function applyRoomHistoryDelta(delta) {
+            if (!delta || typeof delta !== 'object') return;
+            if (delta.cleared) appState.history = [];
+            if (Array.isArray(delta.reset)) appState.history = roomClone(delta.reset);
+            if (Array.isArray(delta.entries)) {
+                let touched = false;
+                delta.entries.forEach(item => {
+                    if (!item) return;
+                    if (item.entry === null || item.entry === undefined) {
+                        appState.history = (appState.history || []).filter(e => String(e && e.id) !== String(item.id));
+                        touched = true;
+                        return;
+                    }
+                    const entry = roomClone(item.entry);
+                    const idx = (appState.history || []).findIndex(e => String(e && e.id) === String(entry.id));
+                    if (idx >= 0) appState.history[idx] = entry; else appState.history.unshift(entry);
+                    touched = true;
+                });
+                if (touched) {
+                    appState.history.sort((a, b) => {
+                        const d = roomHistorySortTs(b) - roomHistorySortTs(a);
+                        return d || String((b && b.id) || '').localeCompare(String((a && a.id) || ''));
+                    });
+                }
+            }
+        }
+
+        function applyRoomSnapshotState(snapshot) {
+            if (!snapshot || typeof snapshot !== 'object') return;
+            const localLang = appState.lang === 'en' ? 'en' : 'vi';
+            const localTheme = appState.theme === 'dark' ? 'dark' : 'light';
+            const localUi = roomClone(appState.uiFilters || {});
+            roomApplyingRemote = true;
+            try {
+                const merged = roomClone(appState);
+                ROOM_SHARED_KEYS.forEach(k => {
+                    if (Object.prototype.hasOwnProperty.call(snapshot, k)) merged[k] = roomClone(snapshot[k]);
+                });
+                merged.lang = localLang;
+                merged.theme = localTheme;
+                merged.uiFilters = localUi;
+                appState = migrateAndSanitizeState(merged);
+                saveState();
+                applyStaticTranslations();
+                updateClockAndDates();
+                renderAll();
+                updateRoomUI();
+            } finally {
+                roomApplyingRemote = false;
+                if (roomSession) roomShadow = buildRoomSyncSnapshot(appState);
+            }
+        }
+
+        function roomApplyServerEvents(events) {
+            if (!Array.isArray(events) || !events.length || !roomSession) return false;
+            let appliedAny = false;
+            roomApplyingRemote = true;
+            try {
+                events.forEach(ev => {
+                    if (!ev || !Number.isFinite(Number(ev.seq))) return;
+                    if (Number(ev.seq) <= roomSession.lastSeq) return;
+                    (ev.changes || []).forEach(ch => {
+                        if (ch && typeof ch.path === 'string') setRoomSyncPath(appState, ch.path, ch.value);
+                    });
+                    if (ev.history) applyRoomHistoryDelta(ev.history);
+                    roomSession.lastSeq = Number(ev.seq);
+                    appliedAny = true;
+                });
+                if (appliedAny) {
+                    appState = migrateAndSanitizeState(appState);
+                    saveState();
+                    updateClockAndDates();
+                    renderAll();
+                    updateRoomUI();
+                    roomSaveSession();
+                }
+            } finally {
+                roomApplyingRemote = false;
+                if (roomSession && appliedAny) roomShadow = buildRoomSyncSnapshot(appState);
+            }
+            return appliedAny;
+        }
+
+        function roomOnLocalStateSaved() {
+            if (!roomSession || roomApplyingRemote || !roomShadow) return;
+            if (roomDiffTimer) clearTimeout(roomDiffTimer);
+            roomDiffTimer = setTimeout(() => {
+                roomDiffTimer = 0;
+                roomCaptureLocalChanges();
+            }, 180);
+        }
+
+        function roomCaptureLocalChanges() {
+            if (!roomSession || roomApplyingRemote || !roomShadow) return;
+            const current = buildRoomSyncSnapshot(appState);
+            const ops = roomDiffSync(roomShadow, current);
+            if (!ops.length) return;
+            roomShadow = roomClone(current);
+            const now = Date.now();
+            const batch = {
+                batchId: `${roomSession.deviceId}-${now.toString(36)}-${Math.random().toString(36).slice(2, 8)}`,
+                phoneTs: now,
+                clientTs: Math.max(1, Math.round(now + roomClockOffset)),
+                ops,
+                label: buildRoomOpLabel(ops)
+            };
+            if (!roomQueue || roomQueue.code !== roomSession.code) roomQueue = { code: roomSession.code, batches: [] };
+            roomQueue.batches.push(batch);
+            if (roomQueue.batches.length > 80) roomQueue.batches = roomQueue.batches.slice(-80);
+            roomSaveQueue();
+            updateRoomUI();
+            roomFlushQueue();
+        }
+
+        async function roomFlushQueue() {
+            if (roomFlushPromise || !roomSession) return roomFlushPromise;
+            const sess = roomSession;
+            roomFlushPromise = (async () => {
+                try {
+                    while (roomSession === sess && roomQueue && roomQueue.code === sess.code && roomQueue.batches.length) {
+                        const batch = roomQueue.batches[0];
+                        try {
+                            const res = await roomRequest('op', {
+                                code: sess.code, pin: sess.pin, deviceId: sess.deviceId, deviceName: sess.deviceName,
+                                batchId: batch.batchId, clientTs: batch.clientTs, phoneTs: batch.phoneTs, ops: batch.ops, label: batch.label
+                            }, { timeoutMs: 15000 });
+                            if (roomSession !== sess) return;
+                            roomUpdateServerInfo(res);
+                            const idx = roomQueue.batches.findIndex(b => b.batchId === batch.batchId);
+                            if (idx >= 0) roomQueue.batches.splice(idx, 1);
+                            roomSaveQueue();
+                            roomConnected = true;
+                            updateRoomUI();
+                        } catch (err) {
+                            if (roomSession !== sess) return;
+                            if (err.status === 404) { roomHandleFatal(t('roomNotFound')); return; }
+                            if (err.status === 401) { roomHandleFatal(t('roomWrongPin')); return; }
+                            if (err.status === 400) {
+                                const idx = roomQueue.batches.findIndex(b => b.batchId === batch.batchId);
+                                if (idx >= 0) { roomQueue.batches.splice(idx, 1); roomSaveQueue(); }
+                                continue;
+                            }
+                            roomConnected = false;
+                            updateRoomUI();
+                            return;
+                        }
+                    }
+                } finally {
+                    roomFlushPromise = null;
+                }
+            })();
+            return roomFlushPromise;
+        }
+
+        function roomUpdateServerInfo(res) {
+            if (!res) return;
+            const serverNow = Number(res.serverNow);
+            const seq = Number(res.seq);
+            if (!Number.isFinite(serverNow)) return;
+            // Concurrent requests (e.g. reconnect sync + queued op flush) can be
+            // processed by the server in either order. Never let a response that
+            // was generated earlier overwrite newer presence/timeline metadata.
+            const newer = serverNow > roomMetaServerTs
+                || (serverNow === roomMetaServerTs && Number.isFinite(seq) && seq >= roomMetaSeq);
+            if (!newer) return;
+            roomMetaServerTs = serverNow;
+            if (Number.isFinite(seq)) roomMetaSeq = seq;
+            roomClockOffset = serverNow - Date.now();
+            if (Number.isFinite(Number(res.expiresAt))) roomExpiresAt = Number(res.expiresAt);
+            if (Array.isArray(res.devices)) roomDevices = res.devices;
+            if (Array.isArray(res.timeline)) roomTimeline = res.timeline;
+        }
+
+        function roomHandleFatal(message) {
+            roomStopPolling();
+            roomSession = null;
+            roomShadow = null;
+            roomConnected = false;
+            roomQueue = { code: '', batches: [] };
+            roomSaveQueue();
+            roomSaveSession();
+            roomDevices = [];
+            roomTimeline = [];
+            roomExpiresAt = 0;
+            roomMetaServerTs = 0;
+            roomMetaSeq = -1;
+            renderRoomQR('', '');
+            setRoomStatus(message || t('roomStopped'));
+            showToast(`❌ ${message || t('roomStopped')}`);
+            updateRoomUI();
+        }
+
+        function roomSleep(ms) { return new Promise(resolve => setTimeout(resolve, ms)); }
+
+        function roomApplyIncomingResponse(res, sess) {
+            if (!res || !sess) return false;
+            roomUpdateServerInfo(res);
+            let applied = false;
+            if (res.reset) {
+                applyRoomSnapshotState(res.snapshot);
+                applied = true;
+            } else if (Array.isArray(res.events) && res.events.length) {
+                applied = roomApplyServerEvents(res.events);
+            }
+            if (Number.isFinite(Number(res.seq))) sess.lastSeq = Number(res.seq);
+            roomSaveSession();
+            updateRoomUI();
+            return applied;
+        }
+
+        function roomFatalFromError(err) {
+            if (!err) return '';
+            if (err.status === 401) return t('roomWrongPin');
+            if (err.status === 404) return t('roomNotFound');
+            if (err.status === 400) return t('roomInvalidCode');
+            return '';
+        }
+
+        async function roomPollLoop(token) {
+            while (roomSession && token === roomPollToken) {
+                const sess = roomSession;
+                // Fast sync first: verifies the session, marks us online right away,
+                // and catches up any events missed while reconnecting.
+                try {
+                    const sres = await roomRequest('sync', {
+                        code: sess.code, pin: sess.pin, deviceId: sess.deviceId, deviceName: sess.deviceName,
+                        since: sess.lastSeq
+                    }, { timeoutMs: 15000 });
+                    if (token !== roomPollToken || roomSession !== sess) return;
+                    roomConnected = true;
+                    roomPollFailures = 0;
+                    roomApplyIncomingResponse(sres, sess);
+                    if (roomQueue && roomQueue.code === sess.code && roomQueue.batches.length && !roomFlushPromise) roomFlushQueue();
+                } catch (err) {
+                    if (token !== roomPollToken || roomSession !== sess) return;
+                    const fatal = roomFatalFromError(err);
+                    if (fatal) { roomHandleFatal(fatal); return; }
+                    roomConnected = false;
+                    roomPollFailures = Math.min(roomPollFailures + 1, 6);
+                    updateRoomUI();
+                    await roomSleep(Math.min(8000, 1200 * roomPollFailures));
+                    continue;
+                }
+
+                const controller = new AbortController();
+                roomPollAbort = controller;
+                const started = Date.now();
+                try {
+                    const res = await roomRequest('poll', {
+                        code: sess.code, pin: sess.pin, deviceId: sess.deviceId, deviceName: sess.deviceName,
+                        since: sess.lastSeq, wait: ROOM_POLL_WAIT_MS
+                    }, { timeoutMs: ROOM_POLL_WAIT_MS + 12000, signal: controller.signal });
+                    if (token !== roomPollToken || roomSession !== sess) return;
+                    roomConnected = true;
+                    roomPollFailures = 0;
+                    roomApplyIncomingResponse(res, sess);
+                    if (roomQueue && roomQueue.code === sess.code && roomQueue.batches.length && !roomFlushPromise) roomFlushQueue();
+                    const elapsed = Date.now() - started;
+                    if (elapsed < 400) await roomSleep(300);
+                } catch (err) {
+                    if (token !== roomPollToken || roomSession !== sess) return;
+                    const fatal = roomFatalFromError(err);
+                    if (fatal) { roomHandleFatal(fatal); return; }
+                    roomConnected = false;
+                    roomPollFailures = Math.min(roomPollFailures + 1, 6);
+                    updateRoomUI();
+                    await roomSleep(Math.min(8000, 1200 * roomPollFailures));
+                } finally {
+                    if (roomPollAbort === controller) roomPollAbort = null;
+                }
+            }
+        }
+
+        function roomStartPolling() {
+            if (!roomSession) return;
+            roomPollToken++;
+            const token = roomPollToken;
+            updateRoomUI();
+            roomPollLoop(token);
+        }
+        function roomStopPolling() {
+            roomPollToken++;
+            if (roomPollAbort) { try { roomPollAbort.abort(); } catch (e) {} roomPollAbort = null; }
+            roomConnected = false;
+        }
+
+        function getRoomInputs() {
+            const codeEl = document.getElementById('room-code-input');
+            const pinEl = document.getElementById('room-pin-input');
+            return {
+                codeEl, pinEl,
+                code: normalizeShareCode(codeEl && codeEl.value),
+                pin: normalizeSharePin(pinEl && pinEl.value)
+            };
+        }
+        function fillRoomInputs(code, pin) {
+            const codeEl = document.getElementById('room-code-input');
+            const pinEl = document.getElementById('room-pin-input');
+            const cleanCode = normalizeShareCode(code);
+            const cleanPin = normalizeSharePin(pin);
+            if (codeEl) codeEl.value = cleanCode;
+            if (pinEl) pinEl.value = cleanPin;
+            return { code: cleanCode, pin: cleanPin };
+        }
+
+        function setRoomBusy(busy) {
+            roomBusy = !!busy;
+            updateRoomUI();
+        }
+        function roomEscapeHtml(s) {
+            return String(s == null ? '' : s)
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+        function updateRoomExpiryText() {
+            const exp = document.getElementById('room-expiry');
+            if (!exp) return;
+            if (!roomExpiresAt) { exp.textContent = ''; return; }
+            const days = Math.max(1, Math.ceil((roomExpiresAt - Date.now()) / 86400000));
+            exp.textContent = `${t('roomExpiry')}: ${formatShareTime(roomExpiresAt)} · ${days}d`;
+        }
+        function setRoomStatus(text, expiresAt) {
+            const el = document.getElementById('room-status');
+            if (el) el.textContent = text || '—';
+            if (Number.isFinite(Number(expiresAt))) roomExpiresAt = Number(expiresAt);
+            updateRoomExpiryText();
+        }
+
+        function renderRoomQR(code, pin) {
+            const wrap = document.getElementById('room-qr-wrap');
+            const host = document.getElementById('room-qr');
+            const caption = document.getElementById('room-qr-caption');
+            if (!wrap || !host || !caption) return;
+            if (!code) { wrap.classList.add('hidden'); host.innerHTML = ''; caption.textContent = ''; return; }
+            wrap.classList.remove('hidden');
+            caption.textContent = `${code}${pin ? ` • PIN ${pin}` : ''}`;
+            if (typeof QRCode !== 'function') return;
+            let base;
+            try { base = `${location.origin}${location.pathname}`; }
+            catch (e) { base = 'https://about.xedryk.top/herbal-brew-tracker.html'; }
+            const url = `${base}#room=${code}&pin=${pin || ''}`;
+            host.innerHTML = '';
+            try {
+                new QRCode(host, {
+                    text: url,
+                    width: 176,
+                    height: 176,
+                    colorDark: '#065f46',
+                    colorLight: '#ffffff',
+                    correctLevel: (typeof QRCode !== 'undefined' && QRCode.CorrectLevel) ? QRCode.CorrectLevel.M : undefined
+                });
+            } catch (e) {
+                caption.textContent = `${code}${pin ? ` • PIN ${pin}` : ''} (QR unavailable)`;
+            }
+        }
+
+        function updateRoomUI() {
+            const pill = document.getElementById('room-conn-pill');
+            const pendingCount = (roomQueue && roomSession && roomQueue.code === roomSession.code) ? roomQueue.batches.length : 0;
+            if (pill) {
+                pill.classList.remove('bg-emerald-100', 'text-emerald-800', 'border-emerald-300', 'bg-amber-100', 'text-amber-800', 'border-amber-300', 'bg-gray-100', 'text-gray-600', 'border-gray-200');
+                if (!roomSession) {
+                    pill.textContent = '—';
+                    pill.classList.add('bg-gray-100', 'text-gray-600', 'border-gray-200');
+                } else if (roomConnected) {
+                    pill.textContent = pendingCount ? `${t('roomOnline')} • ${t('roomPending').replace('{n}', pendingCount)}` : `● ${t('roomOnline')}`;
+                    pill.classList.add('bg-emerald-100', 'text-emerald-800', 'border-emerald-300');
+                } else {
+                    pill.textContent = pendingCount ? t('roomOfflinePending').replace('{n}', String(pendingCount)) : t('roomOffline');
+                    pill.classList.add('bg-amber-100', 'text-amber-800', 'border-amber-300');
+                }
+            }
+            const pending = document.getElementById('room-pending');
+            if (pending) pending.textContent = (roomSession && pendingCount) ? t('roomPending').replace('{n}', pendingCount) : '';
+            const devHost = document.getElementById('room-devices');
+            if (devHost) {
+                if (!roomSession) devHost.innerHTML = '';
+                else if (!roomDevices.length) devHost.innerHTML = `<span class="text-[10px] text-gray-400">${roomEscapeHtml(t('roomConnecting'))}</span>`;
+                else {
+                    devHost.innerHTML = roomDevices.map(d => {
+                        const isSelf = roomSession && d.id === roomSession.deviceId;
+                        const cls = d.online ? 'bg-emerald-100 text-emerald-800 border-emerald-300' : 'bg-gray-100 text-gray-500 border-gray-200';
+                        const dot = d.online ? '●' : '○';
+                        return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full border text-[10px] font-semibold ${cls}" title="${roomEscapeHtml(d.id)}">${dot} ${roomEscapeHtml(d.name)}${isSelf ? ` (${roomEscapeHtml(t('roomYou'))})` : ''}</span>`;
+                    }).join('');
+                }
+            }
+            const tl = document.getElementById('room-timeline');
+            if (tl) {
+                if (!roomSession) tl.innerHTML = '';
+                else if (!roomTimeline || !roomTimeline.length) tl.innerHTML = `<li class="text-gray-400">${roomEscapeHtml(t('roomNoTimeline'))}</li>`;
+                else {
+                    const isEn = appState.lang === 'en';
+                    tl.innerHTML = roomTimeline.slice(0, 25).map(e => {
+                        const serverTime = new Date(Number(e.serverTs) || Date.now()).toLocaleString(isEn ? 'en-GB' : 'vi-VN', { hour12: false, day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+                        const phoneTime = new Date(Number(e.phoneTs) || Number(e.clientTs) || Number(e.serverTs) || Date.now()).toLocaleString(isEn ? 'en-GB' : 'vi-VN', { hour12: false, day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit' });
+                        const offline = !!e.offline || (Number(e.receivedAt || e.serverTs) - Number(e.clientTs || e.serverTs)) > 60000;
+                        const conflict = Number(e.supersededCount) || 0;
+                        const self = roomSession && e.deviceId === roomSession.deviceId ? ` (${t('roomYou')})` : '';
+                        return `<li class="pb-1.5 border-b border-gray-100 last:border-0">
+                            <div class="flex items-center justify-between gap-2 text-[10px] text-gray-400">
+                                <span class="font-semibold text-gray-600">${roomEscapeHtml((e.deviceName || 'Device') + self)}</span>
+                                <span title="${roomEscapeHtml(serverTime)}">${roomEscapeHtml(serverTime)}</span>
+                            </div>
+                            <div class="text-gray-800 break-words">${roomEscapeHtml(e.label || '')}</div>
+                            ${offline ? `<div class="text-[10px] text-amber-700">📴 ${roomEscapeHtml(t('roomTimelineOffline'))}: ${roomEscapeHtml(phoneTime)} → ${roomEscapeHtml(serverTime)}</div>` : ''}
+                            ${conflict ? `<div class="text-[10px] text-rose-600">⚖️ ${conflict} ${roomEscapeHtml(t('roomTimelineConflict'))} · seq #${Number(e.seq) || 0}</div>` : ''}
+                        </li>`;
+                    }).join('');
+                }
+            }
+            updateRoomExpiryText();
+            const panel = document.getElementById('room-panel');
+            if (panel) {
+                panel.querySelectorAll('button').forEach(btn => {
+                    const act = btn.getAttribute('data-room-action');
+                    btn.disabled = roomBusy || (((act === 'leave' || act === 'delete') && !roomSession));
+                });
+            }
+        }
+
+        async function createRoom() {
+            if (roomBusy) return null;
+            const { pin } = getRoomInputs();
+            const finalPin = /^\d{4}$/.test(pin) ? pin : '';
+            setRoomBusy(true);
+            setRoomStatus(t('roomBusy'));
+            try {
+                const identity = roomLoadDeviceIdentity();
+                const snapshot = buildRoomSyncSnapshot(appState);
+                const res = await roomRequest('create', { snapshot, pin: finalPin, deviceId: identity.id, deviceName: identity.name }, { timeoutMs: 20000 });
+                roomStopPolling();
+                roomClockOffset = Number(res.serverNow || Date.now()) - Date.now();
+                roomMetaServerTs = Number(res.serverNow) || Date.now();
+                roomMetaSeq = Number(res.seq) || 0;
+                roomSession = { code: res.code, pin: res.pin, deviceId: identity.id, deviceName: identity.name, lastSeq: Number(res.seq) || 0 };
+                roomQueue = { code: res.code, batches: [] };
+                roomDevices = res.devices || [];
+                roomTimeline = res.timeline || [];
+                roomExpiresAt = Number(res.expiresAt) || 0;
+                roomShadow = buildRoomSyncSnapshot(appState);
+                roomSaveSession();
+                roomSaveQueue();
+                fillRoomInputs(res.code, res.pin);
+                renderRoomQR(res.code, res.pin);
+                setRoomStatus(`${t('roomCreated')}: ${res.code}`, res.expiresAt);
+                showToast(`${t('roomCreated')} • ${res.code} • PIN ${res.pin}`);
+                roomConnected = true;
+                roomStartPolling();
+                updateRoomUI();
+                return res;
+            } catch (err) {
+                const message = roomErrorMessage(err);
+                setRoomStatus(message);
+                showToast(`❌ ${message}`);
+                return null;
+            } finally {
+                setRoomBusy(false);
+                updateRoomUI();
+            }
+        }
+
+        async function joinRoom(options) {
+            const opts = options || {};
+            if (roomBusy) return null;
+            const { code, pin } = getRoomInputs();
+            if (!code) { showToast(t('roomNeedCode')); return null; }
+            if (!/^\d{4}$/.test(pin)) { showToast(t('roomNeedPin')); return null; }
+            if (!opts.auto && hasLocalTrackerData() && !window.confirm(t('roomConfirmOverwrite'))) return null;
+            setRoomBusy(true);
+            setRoomStatus(t('roomBusy'));
+            try {
+                const identity = roomLoadDeviceIdentity();
+                const res = await roomRequest('sync', { code, pin, deviceId: identity.id, deviceName: identity.name, since: 0 }, { timeoutMs: 20000 });
+                const sameRoom = !!(roomSession && roomSession.code === res.code);
+                const oldSess = roomSession;
+                roomStopPolling();
+                if (!sameRoom && oldSess) {
+                    try { await roomRequest('leave', { code: oldSess.code, pin: oldSess.pin, deviceId: oldSess.deviceId }, { timeoutMs: 4000 }); } catch (e) {}
+                }
+                roomClockOffset = Number(res.serverNow || Date.now()) - Date.now();
+                roomMetaServerTs = Number(res.serverNow) || Date.now();
+                roomMetaSeq = Number(res.seq) || 0;
+                roomQueue = sameRoom ? roomLoadQueue(res.code) : { code: res.code, batches: [] };
+                roomSession = { code: res.code, pin, deviceId: identity.id, deviceName: identity.name, lastSeq: Number(res.seq) || 0 };
+                roomDevices = res.devices || [];
+                roomTimeline = res.timeline || [];
+                roomExpiresAt = Number(res.expiresAt) || 0;
+                applyRoomSnapshotState(res.snapshot);
+                roomSaveSession();
+                roomSaveQueue();
+                fillRoomInputs(res.code, pin);
+                renderRoomQR(res.code, pin);
+                setRoomStatus(`${t('roomJoined')}: ${res.code}`, res.expiresAt);
+                showToast(`${t('roomJoined')} • ${res.code}`);
+                clearRoomHash();
+                roomConnected = true;
+                roomStartPolling();
+                if (roomQueue.batches.length) roomFlushQueue();
+                return res;
+            } catch (err) {
+                const message = roomErrorMessage(err);
+                setRoomStatus(message);
+                showToast(`❌ ${message}`);
+                return null;
+            } finally {
+                setRoomBusy(false);
+                updateRoomUI();
+            }
+        }
+
+        async function leaveRoom() {
+            if (!roomSession) { showToast(t('roomNeedCode')); return null; }
+            if (!window.confirm(t('roomConfirmLeave'))) return null;
+            const sess = roomSession;
+            roomStopPolling();
+            roomSession = null;
+            roomShadow = null;
+            roomConnected = false;
+            roomDevices = [];
+            roomTimeline = [];
+            roomExpiresAt = 0;
+            roomMetaServerTs = 0;
+            roomMetaSeq = -1;
+            roomQueue = { code: '', batches: [] };
+            roomSaveQueue();
+            roomSaveSession();
+            renderRoomQR('', '');
+            updateRoomUI();
+            try { await roomRequest('leave', { code: sess.code, pin: sess.pin, deviceId: sess.deviceId }, { timeoutMs: 5000 }); } catch (e) {}
+            setRoomStatus(t('roomLeft'));
+            showToast(t('roomLeft'));
+            updateRoomUI();
+            return true;
+        }
+
+        async function deleteRoom() {
+            if (roomBusy) return null;
+            const inputs = getRoomInputs();
+            const code = inputs.code || (roomSession ? roomSession.code : '');
+            const pin = inputs.pin || (roomSession ? roomSession.pin : '');
+            if (!code) { showToast(t('roomNeedCode')); return null; }
+            if (!/^\d{4}$/.test(pin)) { showToast(t('roomNeedPin')); return null; }
+            if (!window.confirm(t('roomConfirmDelete'))) return null;
+            setRoomBusy(true);
+            try {
+                await roomRequest('delete', { code, pin }, { timeoutMs: 15000 });
+                if (roomSession && roomSession.code === code) {
+                    roomStopPolling();
+                    roomSession = null;
+                    roomShadow = null;
+                    roomConnected = false;
+                    roomDevices = [];
+                    roomTimeline = [];
+                    roomExpiresAt = 0;
+                    roomMetaServerTs = 0;
+                    roomMetaSeq = -1;
+                    roomQueue = { code: '', batches: [] };
+                    roomSaveQueue();
+                    roomSaveSession();
+                    renderRoomQR('', '');
+                }
+                setRoomStatus(t('roomDeleted'));
+                showToast(t('roomDeleted'));
+                updateRoomUI();
+                return true;
+            } catch (err) {
+                const message = roomErrorMessage(err);
+                setRoomStatus(message);
+                showToast(`❌ ${message}`);
+                return null;
+            } finally {
+                setRoomBusy(false);
+                updateRoomUI();
+            }
+        }
+
+        function clearRoomHash() {
+            try {
+                if (window.history && typeof history.replaceState === 'function') history.replaceState(null, '', `${location.pathname}${location.search}`);
+            } catch (e) {}
+        }
+        async function initRoomFromHash() {
+            const hash = String(location.hash || '').replace(/^#/, '');
+            if (!hash) return;
+            let parsed = null;
+            try {
+                const params = new URLSearchParams(hash);
+                const code = normalizeShareCode(params.get('room') || params.get('roomcode'));
+                if (code) parsed = { code, pin: normalizeSharePin(params.get('pin')) };
+            } catch (e) {}
+            if (!parsed || !parsed.code) return;
+            fillRoomInputs(parsed.code, parsed.pin);
+            await joinRoom({ auto: true });
+        }
+
+        async function initRoom() {
+            roomLoadDeviceIdentity();
+            const saved = roomLoadSession();
+            if (saved) {
+                roomSession = saved;
+                roomQueue = roomLoadQueue(saved.code);
+                roomShadow = buildRoomSyncSnapshot(appState);
+                fillRoomInputs(saved.code, saved.pin);
+                renderRoomQR(saved.code, saved.pin);
+                setRoomStatus(`${t('roomConnecting')}: ${saved.code}`);
+                roomStartPolling();
+                if (roomQueue.batches.length) roomFlushQueue();
+            } else {
+                roomQueue = { code: '', batches: [] };
+            }
+            updateRoomUI();
+            window.addEventListener('online', () => {
+                if (!roomSession) return;
+                roomStopPolling();
+                roomStartPolling();
+                if (roomQueue && roomQueue.batches.length) roomFlushQueue();
+            });
+            window.addEventListener('offline', () => { roomConnected = false; updateRoomUI(); });
+            document.addEventListener('visibilitychange', () => {
+                if (document.hidden || !roomSession) return;
+                if (!roomConnected) { roomStopPolling(); roomStartPolling(); }
+                if (roomQueue && roomQueue.batches.length) roomFlushQueue();
+            });
+            await initRoomFromHash();
+        }
+        setInterval(() => { if (roomSession) updateRoomExpiryText(); }, 60000);
 
         // 12. PWA INSTALL: real Android/Chrome prompt + iOS Add-to-Home-Screen help
         let deferredInstallPrompt = null;
@@ -5140,7 +6200,8 @@
             registerServiceWorker();
             initPwaInstall();
             initShare();
-            window.addEventListener('hashchange', () => { initShareFromHash(); });
+            initRoom();
+            window.addEventListener('hashchange', () => { initShareFromHash(); initRoomFromHash(); });
             setInterval(updateClockAndDates, 1000);
             setInterval(renderScheduleSection, 30000);
         });
